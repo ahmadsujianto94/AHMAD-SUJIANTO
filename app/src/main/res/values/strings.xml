@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">BeriChat</string>
+    <string name="music_listener_service_name">BeriChat Detektor Musik</string>
+    <string name="auth_tagline">Obrolan Gratis, PIN Teman &amp; Pengguna Terdekat</string>
+    <string name="auth_subtitle">Masukkan nomor handphone untuk mendapatkan PIN BeriChat pribadimu, add teman via PIN, temukan pengguna terdekat, dan video call gratis.</string>
+    <string name="sign_in_phone">Masuk dengan Nomor HP</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="tab_chats">Obrolan</string>
+    <string name="tab_nearby">Terdekat</string>
+    <string name="tab_music">Musik</string>
+    <string name="tab_profile">Profil</string>
+    <string name="listening_now_prefix">Sedang mendengarkan</string>
+    <string name="no_music_playing">Belum ada lagu diputar</string>
+    <string name="video_call">Video Call</string>
+    <string name="end_call">Akhiri Panggilan</string>
+    <string name="accept_call">Terima</string>
+    <string name="decline_call">Tolak</string>
+    <string name="type_message_hint">Ketik pesan di BeriChat…</string>
+    <string name="share_music_to_chat">Bagikan Lagu</string>
+    <string name="enable_music_access">Aktifkan Deteksi Musik HP</string>
+    <string name="enable_notifications">Izinkan Notifikasi</string>
+    <string name="sign_out">Keluar Akun</string>
+</resources>

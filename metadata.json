@@ -1,0 +1,6 @@
+{
+  "name": "BeriChat",
+  "description": "Aplikasi chat gratis dengan fitur video call, status musik real-time dari perangkat, dan ruang obrolan seru.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

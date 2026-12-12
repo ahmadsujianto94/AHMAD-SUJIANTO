@@ -1,0 +1,173 @@
+{
+  "entities": {
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Private user account data, phone number, PIN, and preferences isolated to the owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "email": { "type": "string", "description": "User email address (PII, owner-only)." },
+        "phoneNumber": { "type": "string", "description": "User phone number used to obtain BeriChat PIN (PII, owner-only)." },
+        "beriPin": { "type": "string", "description": "Unique 8-character BeriChat PIN for adding friends." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "notifyOnMusic": { "type": "boolean", "description": "Whether to show notifications when listening to music." },
+        "shareMusicStatus": { "type": "boolean", "description": "Whether to share active music listening status in BeriChat." },
+        "chatTheme": { "type": "string", "enum": ["BERRY", "VIOLET", "EMERALD", "CORAL"], "description": "Preferred chat bubble accent theme." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "email", "phoneNumber", "beriPin", "displayName", "notifyOnMusic", "shareMusicStatus", "chatTheme", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public non-PII user presence, PIN, approximate nearby location, and live music status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "beriPin": { "type": "string", "description": "Public BeriChat PIN for friend discovery." },
+        "displayName": { "type": "string", "description": "Public display name." },
+        "bio": { "type": "string", "description": "Short user bio or status message." },
+        "avatarColor": { "type": "string", "description": "Accent color key for user avatar." },
+        "discoverable": { "type": "boolean", "description": "Whether user appears in BeriChat directory." },
+        "online": { "type": "boolean", "description": "Online presence indicator." },
+        "nearbyEnabled": { "type": "boolean", "description": "Whether user opts into Nearby Users discovery." },
+        "approxLat": { "type": "number", "description": "Coarse rounded latitude for nearby discovery." },
+        "approxLng": { "type": "number", "description": "Coarse rounded longitude for nearby discovery." },
+        "cityLabel": { "type": "string", "description": "Friendly area/city label." },
+        "musicPlaying": { "type": "boolean", "description": "Whether the user is currently playing music on their device." },
+        "musicTitle": { "type": "string", "description": "Title of the currently playing song." },
+        "musicArtist": { "type": "string", "description": "Artist of the currently playing song." },
+        "musicApp": { "type": "string", "description": "Source media app name." },
+        "musicUpdatedAt": { "type": "string", "format": "date-time", "description": "Timestamp when music status changed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "beriPin", "displayName", "bio", "avatarColor", "discoverable", "online", "nearbyEnabled", "approxLat", "approxLng", "cityLabel", "musicPlaying", "musicTitle", "musicArtist", "musicApp", "createdAt", "updatedAt"]
+    },
+    "PinDirectoryEntry": {
+      "title": "PinDirectoryEntry",
+      "description": "Direct O(1) PIN lookup mapping an uppercase BeriChat PIN to a user profile.",
+      "type": "object",
+      "properties": {
+        "beriPin": { "type": "string", "description": "Unique uppercase BeriChat PIN." },
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Owner display name." },
+        "avatarColor": { "type": "string", "description": "Owner avatar accent key." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["beriPin", "userId", "displayName", "avatarColor", "createdAt", "updatedAt"]
+    },
+    "FriendEntry": {
+      "title": "FriendEntry",
+      "description": "User-scoped friend connection added via PIN or Nearby Users.",
+      "type": "object",
+      "properties": {
+        "friendUid": { "type": "string" },
+        "friendPin": { "type": "string" },
+        "friendName": { "type": "string" },
+        "avatarColor": { "type": "string" },
+        "addedVia": { "type": "string", "enum": ["PIN", "NEARBY"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["friendUid", "friendPin", "friendName", "avatarColor", "addedVia", "createdAt", "updatedAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Direct message, group chat, or public lounge room.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "roomType": { "type": "string", "enum": ["DM", "GROUP", "LOUNGE"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSender": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "roomType", "visibility", "ownerId", "memberUids", "lastMessageText", "lastMessageSender", "lastMessageAt", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message, sticker, music share card, or call log inside a room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "MUSIC_SHARE", "STICKER", "CALL_LOG"] },
+        "musicTitle": { "type": "string" },
+        "musicArtist": { "type": "string" },
+        "stickerCode": { "type": "string" },
+        "replyToId": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "replyToSender": { "type": "string" },
+        "reactionHearts": { "type": "integer" },
+        "reactionLaughs": { "type": "integer" },
+        "reactionMusic": { "type": "integer" },
+        "roomVisibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderId", "senderName", "text", "messageType", "reactionHearts", "reactionLaughs", "reactionMusic", "roomVisibility", "memberUids", "createdAt", "updatedAt"]
+    },
+    "VideoCallSession": {
+      "title": "VideoCallSession",
+      "description": "Video call session state and participant signaling.",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "roomId": { "type": "string" },
+        "status": { "type": "string", "enum": ["RINGING", "ACTIVE", "ENDED"] },
+        "callerVideoOn": { "type": "boolean" },
+        "callerMicOn": { "type": "boolean" },
+        "calleeVideoOn": { "type": "boolean" },
+        "calleeMicOn": { "type": "boolean" },
+        "participantUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "callerName", "calleeId", "calleeName", "roomId", "status", "callerVideoOn", "callerMicOn", "calleeVideoOn", "calleeMicOn", "participantUids", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateUser" },
+      "description": "Private user settings, phone number, PIN, and PII isolated by UID."
+    },
+    "/users/{userId}/friends/{friendId}": {
+      "schema": { "$ref": "#/entities/FriendEntry" },
+      "description": "Friends added by PIN or Nearby Users."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public non-PII profile, PIN, nearby coordinates, and live music status."
+    },
+    "/pin_directory/{pin}": {
+      "schema": { "$ref": "#/entities/PinDirectoryEntry" },
+      "description": "Exact-match PIN lookup directory."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Chat rooms (DM, Group, Public Lounge)."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a chat room."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/VideoCallSession" },
+      "description": "Real-time video call sessions."
+    }
+  }
+}
